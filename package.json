@@ -1,6 +1,6 @@
 {
   "name": "secret-json",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Encrypt and decrypt JSON files with a secret key",
   "main": "index.js",
   "bin": {
