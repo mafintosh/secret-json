@@ -58,10 +58,12 @@ secret-json encrypt config.json       # writes config.json.secret
 secret-json decrypt config.json.secret
 ```
 
-Or generate an encrypted file straight from `key=value` pairs
+Or generate an encrypted file straight from `key=value` pairs with `--entry, -e`.
+It prints to stdout, so redirect it or pass `--out, -o`
 
 ```sh
-secret-json generate db.secret user=admin pass=hunter2
+secret-json generate -e user=admin -e pass=hunter2 > db.secret
+secret-json generate -e user=admin -e pass=hunter2 -o db.secret
 ```
 
 Every command takes `--key, -k` to pass a key inline instead of using `$SECRET_JSON_KEY`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const { command, flag, arg, rest, summary, description } = require('paparam')
+const { command, flag, arg, summary, description } = require('paparam')
 const fs = require('fs')
 const secretJSON = require('./')
 
@@ -48,21 +48,26 @@ const decrypt = command(
 const generate = command(
   'generate',
   summary('Generate an encrypted file from key=value pairs'),
-  arg('<file>', 'Where to write the encrypted file'),
-  rest('[key=value...]', 'Pairs to include, eg foo=bar hello=world'),
+  flag('--entry|-e [key=value]', 'A pair to include, eg -e foo=bar (repeatable)').multiple(),
   flag('--key|-k [key]', 'Key as hex. Defaults to $SECRET_JSON_KEY'),
+  flag('--out|-o [file]', 'Write the encrypted file instead of printing it'),
   run(function (cmd) {
     const key = getKey(cmd.flags.key)
     const json = {}
 
-    for (const pair of cmd.rest) {
+    for (const pair of cmd.flags.entry || []) {
       const i = pair.indexOf('=')
       if (i === -1) throw new Error('Not a key=value pair: ' + pair)
       json[pair.slice(0, i)] = pair.slice(i + 1)
     }
 
-    fs.writeFileSync(cmd.args.file, secretJSON.encrypt(json, key) + '\n')
-    console.error(cmd.args.file)
+    const file = secretJSON.encrypt(json, key)
+    if (cmd.flags.out) {
+      fs.writeFileSync(cmd.flags.out, file + '\n')
+      console.error(cmd.flags.out)
+    } else {
+      console.log(file)
+    }
   })
 )
 
