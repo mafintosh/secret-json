@@ -1,0 +1,39 @@
+{
+  "name": "secret-json",
+  "version": "0.0.0",
+  "description": "Encrypt and decrypt JSON files with a secret key",
+  "main": "index.js",
+  "bin": {
+    "secret-json": "./bin.js"
+  },
+  "files": [
+    "index.js",
+    "bin.js"
+  ],
+  "scripts": {
+    "test": "node test.js",
+    "lint": "lunte .",
+    "format": "prettier . --write"
+  },
+  "prettier": "prettier-config-holepunch",
+  "dependencies": {
+    "paparam": "^1.10.1",
+    "sodium-native": "^5.1.0"
+  },
+  "devDependencies": {
+    "brittle": "^4.0.2",
+    "lunte": "^1.8.4",
+    "prettier": "^3.9.4",
+    "prettier-config-holepunch": "^2.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mafintosh/secret-json.git"
+  },
+  "author": "Mathias Buus (@mafintosh)",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/mafintosh/secret-json/issues"
+  },
+  "homepage": "https://github.com/mafintosh/secret-json"
+}
